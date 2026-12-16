@@ -1,0 +1,16 @@
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #060a14;
+  --md-code-bg-color: #0b1325;
+  --md-primary-fg-color: #0b1120;
+  --md-accent-fg-color: #00f5ff;
+  --md-typeset-a-color: #00f5ff;
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  border-bottom: 1px solid rgba(0, 245, 255, 0.25);
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #080e1c;
+  border-bottom: 1px solid rgba(255, 42, 133, 0.25);
+}
