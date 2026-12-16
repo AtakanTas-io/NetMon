@@ -217,11 +217,15 @@ except ImportError:
 # açılması" sorununun kaynağı budur. Aşağıdaki yardımcı, her iki uç noktada da
 # kullanılarak pencere flash'ını tamamen engeller.
 def _hidden_subprocess_kwargs() -> dict:
-    if platform.system() == "Windows":
+    if platform.system() == "Windows" and hasattr(subprocess, "STARTUPINFO"):
         si = subprocess.STARTUPINFO()
-        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        si.wShowWindow = subprocess.SW_HIDE
-        return {"startupinfo": si, "creationflags": subprocess.CREATE_NO_WINDOW}
+        si.dwFlags |= getattr(subprocess, "STARTF_USESHOWWINDOW", 0)
+        si.wShowWindow = getattr(subprocess, "SW_HIDE", 0)
+        kwargs: dict = {"startupinfo": si}
+        create_no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        if create_no_window:
+            kwargs["creationflags"] = create_no_window
+        return kwargs
     return {}
 
 # ============================================================
