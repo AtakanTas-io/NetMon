@@ -2051,8 +2051,14 @@ def filter_devices_by_scope(devices: list[dict], scope: str = "current_network",
 def _discover_configured_devices() -> list[dict]:
     """Virgülle ayrılmış birden fazla subnet'i tarayıp IP bazında birleştir."""
     exemption_conn = db_conn()
-    excluded_targets = tuple(row[0] for row in exemption_conn.execute("SELECT target FROM scan_exemptions").fetchall())
-    exemption_conn.close()
+    try:
+        excluded_targets = tuple(
+            row[0] for row in exemption_conn.execute("SELECT target FROM scan_exemptions").fetchall()
+        )
+    except sqlite3.OperationalError:
+        excluded_targets = ()
+    finally:
+        exemption_conn.close()
     subnets = [item.split("=")[0].strip() for item in (SUBNET_OVERRIDE or "").split(",") if item.strip()]
     if not subnets:
         # Discover every locally attached private IPv4 network instead of

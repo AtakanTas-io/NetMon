@@ -1,143 +1,113 @@
-# NetMon
+<div align="center">
 
-Yerel ağdaki cihazları keşfetmek, envanterini tutmak ve temel ağ sorunlarını tek ekrandan incelemek için geliştirdiğim bir ağ yönetim uygulaması.
+<img src="./assets/netmon-banner.svg" width="100%" alt="NetMon — Agentless Network Discovery, Inventory & Operations Platform" />
+
+<br />
 
 [![CI](https://github.com/AtakanTas-io/NetMon/actions/workflows/ci.yml/badge.svg)](https://github.com/AtakanTas-io/NetMon/actions/workflows/ci.yml)
 [![Lint](https://github.com/AtakanTas-io/NetMon/actions/workflows/lint.yml/badge.svg)](https://github.com/AtakanTas-io/NetMon/actions/workflows/lint.yml)
 [![Security](https://github.com/AtakanTas-io/NetMon/actions/workflows/security.yml/badge.svg)](https://github.com/AtakanTas-io/NetMon/actions/workflows/security.yml)
-[![codecov](https://codecov.io/gh/AtakanTas-io/NetMon/branch/main/graph/badge.svg)](https://codecov.io/gh/AtakanTas-io/NetMon)
-![Python](https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-blue)
+[![Docs](https://github.com/AtakanTas-io/NetMon/actions/workflows/docs.yml/badge.svg)](https://atakantas-io.github.io/NetMon/)
+![Python](https://img.shields.io/badge/Python-3.11--3.13-0B1120?style=flat&logo=python&logoColor=00F5FF&labelColor=060A14)
+![License](https://img.shields.io/badge/License-MIT-0B1120?style=flat&labelColor=060A14&color=00FF9D)
 
-## Neler var?
+**English** · [Türkçe (README.tr.md)](./README.tr.md) · [Documentation Site](https://atakantas-io.github.io/NetMon/)
 
-- Nmap, ARP, mDNS, SSDP ve SNMP üzerinden cihaz keşfi
-- MAC adresine göre tekilleştirilmiş cihaz envanteri
-- Ping, DNS, rota ve bağlantı tanılama araçları
-- WMI/WinRM ile yetkili Windows envanteri
-- SNMP erişimi varsa switch port eşleştirmesi
-- IPAM, IP çakışması kontrolü ve subnet doluluk görünümü
-- SSH ile alınan ağ cihazı yapılandırmalarının yedeği ve farkı
-- Yetkili sunucu listesine göre rogue DHCP uyarısı
-- Yerel ağ arayüzü trafiği ve işletim sistemindeki aktif bağlantılar
-- Kullanıcı, süreç ve hedef bazında filtrelenebilir bağlantı geçmişi ve anomali sinyalleri
-- Kullanıcı rolleri, oturum kontrolü ve işlem kayıtları
-- Alan filtreleri, kayıtlı sorgular ve CSV çıktısı olan birleşik envanter araması
-- Yapılandırma uyumluluğu, CVE korelasyonu ve pasif komşu doğrulaması
-- NCM temel çizgileri ile değişiklik isteği ve onay akışı
-- Ağ kalitesi eğilimleri, güvenlik skoru ve Windows firewall karar geçmişi
-- Kanıta dayalı alarm kuralları ile SMTP ve webhook bildirimi
-- 24 saat, 7 gün ve 30 günlük operasyon geçmişi
-- Zamanlanmış PDF/Excel raporları ve e-posta teslimi
-- Subnet tabanlı çoklu site yönetimi
-- Rol kapsamını aşamayan, süreli ve hız sınırlı API anahtarları
-- Web arayüzü ve PyWebView masaüstü çalıştırma seçeneği
+</div>
 
-## Ekran görüntüsü
+---
 
-Aktif oturumlar ekranı, işletim sisteminin bildirdiği gerçek soketleri uygulama ve uzak uç bilgileriyle gösterir. Yerel uçlar dokümantasyon için anonimleştirilmiştir.
+## Overview
 
-![NetMon aktif ağ oturumları](docs/screenshots/aktif-oturumlar.png)
+**NetMon** is a local-first, agentless network discovery, inventory, diagnostics, and security operations platform built with **Python, FastAPI, SQLite, and vanilla ES Modules** (runnable both as a Web UI and as a standalone **PyWebView** desktop application).
 
-## Neden NetMon?
+It is designed around **inspectability and honest telemetry** — NetMon never fabricates unmeasured data and explicitly distinguishes `measured`, `discovered`, `configured`, and `unavailable` states across the interface.
 
-Bu tablo ürünlerin tüm yeteneklerini değil, NetMon'un kullanım sınırını açıkça göstermek için hazırlanmıştır.
+---
 
-| Başlık | NetMon | PRTG / SolarWinds / Domotz / Auvik |
-|---|---|---|
-| Lisans ve çalışma yeri | MIT lisanslı, yerelde çalışır | Ürüne göre ticari lisans ve bulut/sunucu kurulumu |
-| Cihaz keşfi ve temel envanter | Var; erişilebilen protokol verileriyle sınırlı | Genellikle daha geniş cihaz şablonu ve üretici desteği |
-| WMI, WinRM, SSH ve SNMP | Var; kullanıcı yapılandırması gerekir | Genellikle sihirbazlar ve hazır kimlik bilgisi kasaları bulunur |
-| IPAM ve config farkı | Temel yerel görünüm var | Daha kapsamlı iş akışı, onay ve saklama seçenekleri bulunabilir |
-| Bildirim ve uzun dönem geçmiş | SMTP/webhook alarmı, 30 günlük snapshot ve zamanlanmış rapor var | Genellikle daha geniş eskalasyon, çağrı zinciri ve uzun dönem saklama bulunur |
-| Çoklu site ve API erişimi | Subnet tabanlı site, rol kapsamlı ve hız sınırlı API anahtarı var | Genellikle MSP tenant yapısı ve daha geniş entegrasyon kataloğu bulunur |
-| Destek modeli | Topluluk ve kaynak kod | Ücretli üretici desteği ve SLA seçenekleri |
+## Key Capabilities
 
-NetMon; küçük ağlarda verinin kaynağını görebilmek, yerel çalışmak ve kodu ihtiyaçlara göre uyarlamak isteyen kullanıcılar içindir. Üretici destekli SLA, çok geniş cihaz kataloğu veya hazır MSP iş akışları gerekiyorsa ticari ürünler daha uygun olabilir.
+- **Multi-Protocol Agentless Discovery:** Nmap, ARP, ICMP, mDNS, SSDP, and SNMP discovery with MAC-deduplicated device inventory
+- **Deep Inventory & Switch Mapping:** Authenticated Windows inventory via WMI / WinRM and SNMP switch-port mapping
+- **IPAM & Conflict Detection:** Subnet capacity visibility, IP allocation tracking, and duplicate IP conflict alerts
+- **Network Configuration Management (NCM):** SSH configuration backup, baseline tracking, line-level diff (`jsdiff`), compliance checks, and two-user change approval workflows
+- **Security & Traffic Telemetry:** Rogue DHCP detection, live OS socket/process connection history, anomaly signals, CVE correlation, passive neighbor verification, security posture scoring, and Windows firewall decision history
+- **Diagnostics & Operations:** Ping, DNS, traceroute, connection diagnostics, evidence-based alert rules (SMTP / Webhook), 24h/7d/30d operational snapshots, and scheduled PDF/Excel reports
+- **Access Control & Multi-Site:** Role-Based Access Control (RBAC), audit logs, rate-limited/scoped API keys, distributed login lockout protection, and subnet-based multi-site management
 
-## Mimari
+---
+
+## Screenshot
+
+The active sessions view displays real operating-system sockets alongside owning process and remote endpoint telemetry (local endpoints anonymized for documentation):
+
+![NetMon Active Network Sessions](docs/screenshots/aktif-oturumlar.png)
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    UI[Tarayıcı ES modülleri] -->|HTTP / WebSocket| API[FastAPI ve APIRouter katmanı]
-    DESKTOP[PyWebView masaüstü kabuğu] --> UI
-    API --> DB[(SQLite)]
-    API --> DISCOVERY[ARP / ICMP / Nmap / mDNS / SSDP]
-    API --> INVENTORY[WMI / WinRM / SSH / SNMP]
-    API --> OS[İşletim sistemi sayaçları ve soketleri]
-    API --> OPS[Alarm / geçmiş / rapor / site]
-    API --> SEARCH[Arama indeksi ve kayıtlı sorgular]
-    API --> ASSURANCE[Uyumluluk / CVE / komşu doğrulama]
-    API --> NCM[NCM temel çizgisi ve değişiklik onayı]
-    OPS --> DELIVERY[SMTP / yönetici tanımlı webhook]
+    UI["Browser ES Modules"] -->|HTTP / WebSocket| API["FastAPI & APIRouter Layer"]
+    DESKTOP["PyWebView Desktop Shell"] --> UI
+    API --> DB[("SQLite")]
+    API --> DISCOVERY["ARP / ICMP / Nmap / mDNS / SSDP"]
+    API --> INVENTORY["WMI / WinRM / SSH / SNMP"]
+    API --> OS["OS Counters & Live Sockets"]
+    API --> OPS["Alerts / History / Reports / Multi-Site"]
+    API --> SEARCH["Unified Search & Saved Queries"]
+    API --> ASSURANCE["Compliance / CVE / Neighbor Verify"]
+    API --> NCM["NCM Baselines & Change Approval"]
+    OPS --> DELIVERY["SMTP & Admin Webhooks"]
 ```
 
-## Veri sınırları
+---
 
-NetMon erişemediği bilgiyi tahmin etmez. Donanım ve yazılım envanteri için hedef sistemde yetkili WMI, WinRM, SSH veya SNMP erişimi gerekir. Yerel ağ kartı sayaçları cihaz başına paket yakalama verisi sağlamaz. Açık bir port da tek başına güvenlik açığı olarak değerlendirilmez.
+## Why NetMon?
 
-Bu ayrım arayüzde `ölçüldü`, `keşfedildi`, `yapılandırıldı` ve `kullanılamıyor` durumlarıyla gösterilir.
+This table highlights honest boundaries rather than claiming parity with commercial suites:
 
-## Kurulum
+| Dimension | NetMon | Commercial Tools (PRTG / SolarWinds / Domotz / Auvik) |
+| :--- | :--- | :--- |
+| **License & Hosting** | MIT licensed, runs 100% locally | Commercial licensing, cloud or dedicated appliance |
+| **Discovery & Inventory** | Multi-protocol discovery bounded by reachable data | Broader vendor MIB/template catalogs |
+| **WMI / WinRM / SSH / SNMP** | Built-in with user-provided credentials & local encryption | Guided discovery wizards and enterprise vaults |
+| **IPAM & NCM Diff** | Local subnet IPAM, baselines, diff & approval workflow | Extended compliance packs & long-term archiving |
+| **Alerting & Reports** | SMTP/Webhook alerts, 30-day snapshots, scheduled PDF/Excel | Enterprise escalation chains & on-call rotations |
+| **Support Model** | Open-source code & community | Paid vendor SLA & dedicated support |
 
-Gerekenler:
+---
 
-- Python 3.11–3.13
-- Windows masaüstü kullanımı için WebView2
-- Kullanılacak özelliğe göre Nmap, SNMP, WMI/WinRM veya SSH erişimi
+## Data Boundaries & Security Design
 
-Windows'ta hızlı başlatma:
+- **No Guessing:** Hardware/software inventory requires valid WMI, WinRM, SSH, or SNMP access. Local NIC counters do not imply per-device packet capture, and an open port alone is never labeled a vulnerability.
+- **Credential Encryption:** Secrets (WMI/SSH/SNMP) are encrypted via **Windows DPAPI** on Windows and **Fernet (`~/.netmon/secret.key`, mode `0600`)** on Linux/macOS.
+- **Initial Admin & Recovery:** First launch generates a one-time random `admin` password (`initial_admin_password.txt`) requiring immediate rotation. Lost passwords can be recovered without wiping the DB via `python backend/admin_recovery.py`.
+- **Hardened Auth:** Login lockouts track both `(username, client_ip)` pairs and cross-IP distributed attempts using the direct socket address (never trusting `X-Forwarded-For`).
 
+---
+
+## Quick Start
+
+### Prerequisites
+- **Python 3.11–3.13**
+- **WebView2** (for Windows desktop shell)
+- Optional depending on enabled features: `nmap`, SNMP community, WMI/WinRM or SSH credentials
+
+### Windows
 ```cmd
+:: One-click launcher
 scripts\windows\calistir.bat
-```
 
-Elle çalıştırmak için:
-
-```cmd
+:: Or manual run
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python backend\desktop_app.py
 ```
 
-İlk açılışta `admin` hesabı için rastgele bir geçici parola oluşturulur. Masaüstü uygulaması giriş bilgilerini içeren `initial_admin_password.txt` dosyasını otomatik olarak açar. Dosyayı daha sonra elle bulmak gerekirse paketli sürümde `%USERPROFILE%\.netmon\initial_admin_password.txt`, kaynak koddan varsayılan çalıştırmada `backend\initial_admin_password.txt` konumundadır. İlk girişte yeni parola belirlemek zorunludur; değişiklik tamamlanınca geçici parola dosyası otomatik olarak silinir. Bu dosyayı GitHub'a yüklemeyin veya başka kişilerle paylaşmayın.
-
-Yönetici parolası kaybolursa veritabanını silmeyin. Uygulama kapalıyken `scripts\windows\yonetici-parolasi-kurtar.bat` dosyasını çalıştırın. Araç önce zaman damgalı bir veritabanı yedeği alır, `admin` hesabını etkinleştirir, eski oturum ve giriş kilitlerini kapatır ve tek kullanımlık parolayı aktif veri dizinine yazar. Farklı bir veri dizini kullanan kurulumlarda aynı işlemi şu şekilde çalıştırın:
-
-```cmd
-python backend\admin_recovery.py --database "D:\NetMonData\netmon.db"
-```
-
-Başarısız girişler hem kullanıcı adı ve istemci IP'si çifti için hem de kullanıcı adı genelinde izlenir. Aynı IP'den `NETMON_LOGIN_MAX_ATTEMPTS` başarısız deneme kısa süreli kilit uygular. Farklı IP'lerden gelen toplam denemeler bu değerin üç katına ulaştığında kullanıcı için üç kat daha uzun genel kilit uygulanır ve olay denetim kaydına yazılır. İstemci adresi doğrudan bağlantıdan alınır; `X-Forwarded-For` başlığına güvenilmez.
-
-`NETMON_DIAGNOSTICS_RESTRICT_TO_INVENTORY=false` varsayılanında ping ve traceroute dış hedeflerde çalışmaya devam eder. Değer `true` yapıldığında bu iki araç yalnızca yerel, loopback veya özel IPv4 hedeflerini kabul eder; alan adları önce IPv4 adresine çözümlenir.
-
-### Başka bir Windows bilgisayarda çalıştırma
-
-Son değişiklikleri içeren tek dosyalık uygulamayı üretmek için `scripts\windows\build.bat` çalıştırılır. Oluşan `backend\dist\NetMon.exe` başka bir Windows bilgisayara tek başına kopyalanabilir; hedef bilgisayarda Python gerekmez. İlk çalıştırmada hedef kullanıcının `%USERPROFILE%\.netmon` dizininde yeni veritabanı ve rastgele ilk `admin` parolası oluşturulur. Kaynak bilgisayardaki kullanıcı hesapları EXE içine gömülmez.
-
-Kaynak kod paketi gerekiyorsa `scripts\windows\package_release.ps1` kullanılır. Paket; uygulama kodunu, betikleri, varlıkları, GitHub yapılandırmasını ve kurulum dosyalarını içerir; veritabanı, parola, anahtar, sanal ortam ve derleme çıktıları dışarıda bırakılır.
-
-## Platform desteği
-
-NetMon'un FastAPI sunucusu ve tarayıcı arayüzü Windows, Linux ve macOS üzerinde çalışabilir. İşletim sistemine veya harici araçlara bağlı özellikler aşağıdaki gibidir:
-
-| Özellik | Windows | Linux | macOS | Gereksinim / sınır |
-|---|:---:|:---:|:---:|---|
-| FastAPI sunucusu ve web arayüzü | Evet | Evet | Evet | Python 3.11–3.13 |
-| PyWebView masaüstü kabuğu | Evet | Koşullu | Koşullu | İşletim sisteminin desteklenen WebView çalışma zamanı gerekir |
-| ICMP, DNS, rota ve yerel ağ keşfi | Evet | Evet | Evet | Bazı komutlar için işletim sistemi aracı ve ek yetki gerekebilir |
-| Nmap keşfi ve servis taraması | Evet | Evet | Evet | `nmap` ayrıca kurulmalı ve `PATH` içinde bulunmalı |
-| WMI/DCOM envanteri | Evet | Hayır | Hayır | `wmi`, `pywin32` ve hedef Windows izinleri gerekir |
-| WinRM ile Windows envanteri | Evet | Hayır | Hayır | Mevcut kurulumda `pywinrm` Windows bağımlılığıdır |
-| SSH envanteri ve yapılandırma yedeği | Evet | Evet | Evet | Paramiko ve hedefte yetkili SSH hesabı gerekir |
-| SNMP keşfi ve switch port eşleştirmesi | Evet | Evet | Evet | Hedef cihazda SNMP ve geçerli community gerekir |
-| RDP başlatma | Evet | Hayır | Hayır | Windows Uzak Masaüstü istemcisi (`mstsc.exe`) kullanılır |
-| Gizli ayarların şifrelenmesi | DPAPI | Fernet | Fernet | Windows'ta kullanıcıya bağlı DPAPI; diğerlerinde yerel anahtar dosyası |
-
-Linux ve macOS kurulumu:
-
+### Linux & macOS
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -145,37 +115,39 @@ python -m pip install -r requirements.txt
 python backend/server.py
 ```
 
-Windows dışındaki sistemlerde WMI, SSH ve SNMP parolaları `~/.netmon/secret.key` anahtarıyla Fernet kullanılarak şifrelenir. Anahtar dosyasının izni her kullanımda `0600` yapılır. `netmon.db` yedekleniyorsa bu dosya da güvenli ve ayrı bir konumda yedeklenmelidir; anahtar kaybolursa `fernet:` ile saklanan değerler çözülemez. Windows'taki mevcut `dpapi:` kayıtları değişmeden korunur.
+---
 
-## Klasörler
+## Platform Support Matrix
 
-```text
-backend/          FastAPI sunucusu ve ağ tarama modülleri
-frontend/         Tarayıcı arayüzü
-tests/            Pytest testleri
-assets/           Uygulama simgesi ve görsel varlıklar
-scripts/windows/  Başlatma, derleme ve GitHub yardımcıları
-scripts/utils/    Envanter ve yönetim yardımcıları
-docs/             API örnekleri, ekran görüntüleri ve GitHub kurulum notları
-.github/          CI, lint, güvenlik ve Windows sürüm iş akışları
-dist/             Yerel kaynak paketleri; Git tarafından izlenmez
-```
+| Capability | Windows | Linux | macOS | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| FastAPI Server & Web UI | Yes | Yes | Yes | Python 3.11–3.13 |
+| PyWebView Desktop Shell | Yes | Conditional | Conditional | Requires OS WebView runtime |
+| ICMP, DNS, Route & Local Discovery | Yes | Yes | Yes | OS networking tools / privileges |
+| Nmap Service Scan | Yes | Yes | Yes | Requires `nmap` on `PATH` |
+| WMI / WinRM Inventory | Yes | No | No | Windows-only (`wmi`, `pywin32`, `pywinrm`) |
+| SSH Inventory & NCM Backup | Yes | Yes | Yes | Paramiko + target SSH access |
+| SNMP Discovery & Port Mapping | Yes | Yes | Yes | Target SNMP access |
+| Secret Storage Encryption | DPAPI | Fernet | Fernet | Per-user DPAPI or `0600` local key |
 
-## Test
+---
 
-```cmd
+## Testing & Quality Assurance
+
+```bash
+pip install -r requirements-dev.txt
 python -m pytest tests -v
 ```
 
-Mevcut test paketi 800'den fazla senaryodan oluşuyor ve toplam ölçülen backend kapsamı için yüzde 70 alt sınırı uyguluyor. GitHub Actions paketi Windows ve Ubuntu üzerinde Python 3.11 ve 3.13 ile çalıştırıyor; Ruff, Mypy, Bandit ve `pip-audit` ayrı iş akışlarında denetleniyor.
+- **800+ automated test scenarios** enforcing a **70% backend line-coverage gate**
+- Cross-platform CI matrix (`windows-latest` & `ubuntu-latest` × Python `3.11` & `3.13`)
+- Automated **Ruff**, **Mypy**, **Bandit**, and **pip-audit** pipelines
 
-## Notlar
+---
 
-- Planlanan işler için [ROADMAP.md](ROADMAP.md)
-- Değişiklik özeti için [CHANGELOG.md](CHANGELOG.md)
-- Katkı süreci için [CONTRIBUTING.md](CONTRIBUTING.md)
-- Güvenlik bildirimi için [SECURITY.md](SECURITY.md)
-- GitHub dal koruması ve repo kurulumu için [docs/GITHUB_KURULUM.md](docs/GITHUB_KURULUM.md)
-- Kimlik doğrulama ve operasyon API örnekleri için [docs/API_ORNEKLERI.md](docs/API_ORNEKLERI.md)
+## Documentation & Project Links
 
-MIT lisansı ile yayımlanır.
+- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
+- [API Examples](docs/API_ORNEKLERI.md) · [Inventory Architecture](docs/ENVANTER_MIMARISI.md) · [Traffic & Alerts](docs/TRAFIK_ALARMLARI.md) · [GitHub Setup](docs/GITHUB_KURULUM.md)
+
+Released under the [MIT License](LICENSE).

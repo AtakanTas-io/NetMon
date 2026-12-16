@@ -1,0 +1,57 @@
+site_name: NetMon Documentation
+site_description: Agentless Network Discovery, Inventory, IPAM, NCM & Security Operations Platform
+site_author: Atakan Taş
+site_url: https://atakantas-io.github.io/NetMon/
+repo_url: https://github.com/AtakanTas-io/NetMon
+repo_name: AtakanTas-io/NetMon
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/cyber.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - tables
+
+nav:
+  - Overview: index.md
+  - Architecture:
+      - Scope & Architecture: MIMARI_KAPSAM.md
+      - Inventory Engine: ENVANTER_MIMARISI.md
+      - Analyst Layer: ANALIST_KATMANI.md
+  - Operations & API:
+      - Traffic & Alerts: TRAFIK_ALARMLARI.md
+      - API Examples: API_ORNEKLERI.md
+  - Deployment:
+      - Packaging: PAKETLEME.md
+      - GitHub Setup: GITHUB_KURULUM.md

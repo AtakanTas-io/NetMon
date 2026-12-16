@@ -154,6 +154,7 @@ def test_discovery_nmap_receives_exclusion_argument(monkeypatch):
         seen["command"] = command
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
+    monkeypatch.setattr(diagnostics, "_nmap_executable", lambda: "nmap")
     monkeypatch.setattr(diagnostics, "run_command", run)
     diagnostics.nmap_discover(server.ipaddress.ip_network("10.0.0.0/24"), ("10.0.0.7", "10.0.0.16/28"))
 

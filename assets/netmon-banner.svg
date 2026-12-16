@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="NetMon — Agentless Network Discovery, Inventory and Operations Platform">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="55%" stop-color="#091124" />
+      <stop offset="100%" stop-color="#120B24" />
+    </linearGradient>
+    <linearGradient id="br" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="50%" stop-color="#00FF9D" />
+      <stop offset="100%" stop-color="#FF2A85" />
+    </linearGradient>
+    <linearGradient id="sw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#00F5FF" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <filter id="gl" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="rc"><circle cx="770" cy="110" r="76" /></clipPath>
+    <clipPath id="fc"><rect x="1" y="1" width="898" height="218" rx="14" /></clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <g clip-path="url(#fc)">
+    <rect width="900" height="220" fill="url(#bg)" />
+    <rect width="900" height="220" fill="url(#g)" />
+  </g>
+  <rect x="1.2" y="1.2" width="897.6" height="217.6" rx="14" fill="none" stroke="url(#br)" stroke-opacity="0.8" stroke-width="1.5" />
+
+  <path d="M 14 34 L 14 14 L 36 14" fill="none" stroke="#00F5FF" stroke-width="2.2" />
+  <path d="M 864 14 L 886 14 L 886 34" fill="none" stroke="#FF2A85" stroke-width="2.2" />
+  <path d="M 14 186 L 14 206 L 36 206" fill="none" stroke="#FF2A85" stroke-width="2.2" />
+  <path d="M 864 206 L 886 206 L 886 186" fill="none" stroke="#00F5FF" stroke-width="2.2" />
+
+  <!-- Left Content -->
+  <circle cx="44" cy="36" r="4" fill="#00FF9D" filter="url(#gl)">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="58" y="40" class="mono" font-size="11" font-weight="700" fill="#00FF9D" letter-spacing="1.4">NETOPS // AGENTLESS DISCOVERY &amp; SECURITY</text>
+
+  <text x="40" y="100" class="mono" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="2">NetMon</text>
+  <text x="42" y="132" class="sans" font-size="16" font-weight="600" fill="#00F5FF">Local &amp; Enterprise Network Discovery, Inventory, IPAM, NCM &amp; Diagnostics</text>
+
+  <g class="mono" font-size="10.5" font-weight="700">
+    <rect x="42" y="154" width="132" height="26" rx="5" fill="#0A1E38" stroke="#00F5FF" stroke-opacity="0.6" />
+    <text x="108" y="171" text-anchor="middle" fill="#7DF9FF">PYTHON / FASTAPI</text>
+
+    <rect x="184" y="154" width="150" height="26" rx="5" fill="#0A2320" stroke="#00FF9D" stroke-opacity="0.6" />
+    <text x="259" y="171" text-anchor="middle" fill="#7EE787">SNMP · WMI · NMAP</text>
+
+    <rect x="344" y="154" width="136" height="26" rx="5" fill="#270D21" stroke="#FF2A85" stroke-opacity="0.6" />
+    <text x="412" y="171" text-anchor="middle" fill="#FF7AB6">IPAM · NCM · RBAC</text>
+
+    <rect x="490" y="154" width="128" height="26" rx="5" fill="#17102B" stroke="#A855F7" stroke-opacity="0.6" />
+    <text x="554" y="171" text-anchor="middle" fill="#D8B4FE">WEB + PYWEBVIEW</text>
+  </g>
+
+  <!-- Right Animated Radar -->
+  <g>
+    <circle cx="770" cy="110" r="76" fill="#060D1C" stroke="#00F5FF" stroke-opacity="0.38" stroke-width="1.3" />
+    <circle cx="770" cy="110" r="52" fill="none" stroke="#00F5FF" stroke-opacity="0.22" stroke-dasharray="3 3" />
+    <circle cx="770" cy="110" r="28" fill="none" stroke="#00F5FF" stroke-opacity="0.22" />
+    <circle cx="770" cy="110" r="83" fill="none" stroke="#00F5FF" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="14 8 4 8">
+      <animateTransform attributeName="transform" type="rotate" from="360 770 110" to="0 770 110" dur="24s" repeatCount="indefinite" />
+    </circle>
+    <g clip-path="url(#rc)">
+      <g>
+        <path d="M 770 110 L 770 34 A 76 76 0 0 1 836 72 Z" fill="url(#sw)" />
+        <line x1="770" y1="110" x2="770" y2="34" stroke="#00F5FF" stroke-width="2" filter="url(#gl)" />
+        <animateTransform attributeName="transform" type="rotate" from="0 770 110" to="360 770 110" dur="4s" repeatCount="indefinite" />
+      </g>
+    </g>
+    <line x1="770" y1="110" x2="732" y2="76" stroke="#00F5FF" stroke-opacity="0.55" />
+    <line x1="770" y1="110" x2="812" y2="80" stroke="#00FF9D" stroke-opacity="0.55" />
+    <line x1="770" y1="110" x2="806" y2="146" stroke="#FF2A85" stroke-opacity="0.55" />
+    <line x1="770" y1="110" x2="730" y2="142" stroke="#A855F7" stroke-opacity="0.55" />
+    <circle r="2.6" fill="#00F5FF" filter="url(#gl)">
+      <animateMotion dur="2s" repeatCount="indefinite" path="M 732 76 L 770 110 L 812 80" />
+    </circle>
+    <circle r="2.6" fill="#FF2A85" filter="url(#gl)">
+      <animateMotion dur="2.5s" repeatCount="indefinite" path="M 806 146 L 770 110 L 730 142" />
+    </circle>
+    <circle cx="770" cy="110" r="4.5" fill="#00F5FF" filter="url(#gl)" />
+    <circle cx="732" cy="76" r="3.5" fill="#00F5FF" />
+    <circle cx="812" cy="80" r="3.5" fill="#00FF9D" />
+    <circle cx="806" cy="146" r="3.5" fill="#FF2A85" />
+    <circle cx="730" cy="142" r="3.5" fill="#A855F7" />
+  </g>
+</svg>

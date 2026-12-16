@@ -38,8 +38,12 @@ def test_cross_platform_discovery_is_not_windows_only():
     assert "return self._get_connected_devices_generic(subnet_override)" in source
 
 
-def test_server_discovers_all_local_scopes_when_no_override():
+def test_server_discovers_all_local_scopes_when_no_override(tmp_path, monkeypatch):
     import server
+
+    monkeypatch.setattr(server, "DB_PATH", tmp_path / "local-scopes.db")
+    monkeypatch.setattr(server, "INITIAL_PASSWORD_PATH", tmp_path / "initial-admin.txt")
+    server.init_db()
 
     original = server.diag._local_ipv4_networks
     original_scan = server.diag.get_connected_devices
